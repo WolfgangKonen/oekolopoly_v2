@@ -730,7 +730,8 @@ class Game:
                                                f"{self.dtl['FinalResult']}: {reward:5.1f} {self.dtl['Points']}")
 
                     # print(self.hist.get_all_actions())
-                    self.hist.save_current_game_history(self.dtl, reward, info)
+                    last_obs = self.agent_obs+self.env.unwrapped.Vmin
+                    self.hist.save_current_game_history(self.dtl, reward, info, last_obs)
 
                     # date_now = datetime.datetime.now().strftime("%d/%m/%Y-%H:%M:%S")
                     # text = f"Runde: {self.env.unwrapped.V[8]}, Punkte: {round(reward)}, Spiele beendet: {games_played}, Zustaende: {self.env.unwrapped.V}, Abbruchgrund: {info['done_reason']}{info['done_reason_detail']}, Datum: {date_now}, Zuege: {self.hist.get_all_actions}\n"
@@ -788,7 +789,7 @@ class History:
         self.all_balance.append(current_bal)
         self.all_v.append(current_v)
 
-    def save_current_game_history(self, dtl: dict, reward: float, info: dict):
+    def save_current_game_history(self, dtl: dict, reward: float, info: dict, obs):
         """
         After ``done`` condition occured: Save current episode to file ``self.current_game_history_file``
 
@@ -799,6 +800,7 @@ class History:
         acts = [""] * 6  # [sani, prod, educ, lifeq, pgrow, pgrowspec]
         vs =  [""] * 10
         bs = ""
+        obss = ""
         roun = ""
         round_counter = 1
         for act in self.all_actions:
@@ -811,6 +813,8 @@ class History:
         for v in self.all_v:
             for i in range(len(vs)):
                 vs[i] += "{:>4}".format(v[i])
+        # for o in obs:
+        #     obss += "{:>4}".format(round(o))
         for b in self.all_balance:
             bs += "{:>4}".format(round(b))
         # now roun, acts[i], vs[i] and bs are strings containing all the round numbers played, all the i'th actions,
@@ -842,6 +846,7 @@ class History:
             history.write(current_game_text)
             history.write("Sectors:\n")
             history.write(current_v_text)
+            # history.write("Final sector vector: " + obss + "\n")  # is the same as last colum
             history.write("Done reason:\n" + info['done_reason'] + info['done_reason_detail'])
             history.write("\n\n")
 

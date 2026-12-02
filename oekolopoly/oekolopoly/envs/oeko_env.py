@@ -109,6 +109,8 @@ class OekoEnv(gym.Env):
         self.Amin = np.array([ 0,-28,  0,  0,  0, -5])
         self.Amax = np.array([28, 28, 28, 28, 28,  5])
 
+        # The action space is [0..28] x [0..57] x ... x [0..10] (MultiDiscrete vectors have to start from 0)
+        # It becomes the 'real' Ökolopoly action space by adding self.Amin: [0..28] x [-28..28] x ... x [-5..5]
         self.action_space = spaces.MultiDiscrete([
             29,  # 0 Sanitation
             57,  # 1 Production

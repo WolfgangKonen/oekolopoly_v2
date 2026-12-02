@@ -1,0 +1,897 @@
+import gymnasium as gym
+from gymnasium import spaces
+import numpy as np
+import pygame
+
+from translator import dict_translate, env_translate
+
+"""
+    New (recommended) version to get the value for each box.
+
+    A box is an element on the Ökolopoly game board that carries a number depending on the value of one specific
+    observation wheel (the argument of ``get_box*``).
+"""
+class GetBoxes:
+    """
+        This class allows to get the complete list for each box via ``GetBoxes.box*`` (needed by
+        ``plot_sector_diag.py``).
+
+        ``GetBoxes.get_box*`` relies on these lists and is therefore faster than in ``get_boxes.py``.
+    """
+    # Box 1 Sanitation-Environment 0-5 (0 = SANITATION, 5 = ENVIRONMENT, see oeko_env.py:29)
+    #        0                   5
+    box1 = [ 0,  0, -1, -1, -1, -1, -1, -1, -2, -2,
+            -2, -2, -2, -3, -3, -3, -3, -3, -4, -4,
+            -4, -5, -5, -5, -6, -6, -7, -7, -8, -9,
+            ]
+
+    # Box 2 Sanitation-Sanitation 0-0
+    #        0                   5
+    box2 = [ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+             0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+             0,  0, -1, -1, -2, -2, -3, -4, -5, -6,
+            ]
+
+    # Box 3 Production-Production 1-1
+    #       0              5
+    box3 = [0, 0, 0, 0, 0, 0, 0, 1, 1, 1,
+            1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            1, 1, 2, 2, 2, 2, 2, 0, 0, 0,
+            ]
+
+    # Box 4 Production-Environment 1-5
+    #       0              5
+    box4 = [0, 0, 0, 0, 0, 1, 1, 1, 1, 2,
+            2, 2, 2, 3, 3, 4, 4, 5, 5, 6,
+            6, 7, 7, 8, 9,10,12,14,18,22,
+            ]
+
+    # Box 5 Environment-Environment 5-5
+    #       0                   5
+    box5 = [0,  0,  0,  0, -1, -1, -1, -1, -1, -1,
+           -1, -1, -1, -1, -2, -2, -2, -2, -2, -2,
+           -3, -3, -3, -3, -4, -4, -3, -2, -1,  0,
+            ]
+
+    # Box 6 Environment-Quality of Life 5-3
+    #        0                   5
+    box6 = [ 0,  0,  0,  0,  0,  0,  0,  0, -1, -1,
+            -1, -2, -2, -2, -2, -3, -3, -3, -4, -4,
+            -5, -5, -6, -7, -8,-10,-12,-14,-18,-25,
+            ]
+
+    # Box 7 Education-Education 2-2
+    #       0                   5
+    box7 = [0,  0,  0, -1, -1, -1,  0,  0,  0,  0,
+            0,  0,  0,  0,  0,  1,  1,  1,  1,  1,
+            1,  2,  2,  2,  1,  1,  1,  1,  1,  0,
+            ]
+
+    # Box 8 Education-Quality of Life 2-3
+    #        0                   5
+    box8 = [-2, -2, -2, -2, -2, -2, -1, -1, -1, -1,
+             0,  1,  1,  1,  2,  2,  2,  2,  3,  3,
+             3,  3,  4,  4,  4,  4,  5,  5,  6,  6,
+            ]
+
+    # Box 9 Education-Population Growth 2-4
+    #        0                   5
+    box9 = [ 1,  1,  0,  0,  0,  0,  0,  0,  0,  0,
+             1,  1,  1,  1,  2,  2,  2,  2,  2,  3,
+             3,  3,  3,  3,  4,  4,  4,  4,  5,  5,
+            ]
+
+    # Box 10 Quality of Life-Quality of Life 3-3
+    #         0                   5
+    box10 = [ 0,  0,  1,  1,  0,  0,  0,  0,  0,  0,
+              1,  1,  1,  2,  1,  1,  0,  0, -1, -1,
+             -1, -1, -1, -2, -2, -2, -1, -1, -1,  0,
+             ]
+
+    # Box 11 Quality of Life-Population Growth 3-4
+    #         0                   5
+    box11 = [ 0,-15, -8, -6, -4, -3, -2, -1,  0,  1,
+              2,  2,  2,  1,  1,  1,  1,  1,  1,  1,
+              1,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+             ]
+
+    # Box 12 Quality of Life-Politics 3-7
+    #         0                   5
+    box12 = [ 0,-10, -8, -6, -3, -2, -1, -1, -1, -1,
+              0,  0,  1,  1,  1,  1,  1,  1,  1,  1,
+              1,  2,  2,  2,  3,  3,  3,  4,  4,  5,
+             ]
+
+    # Box 13 Population Growth-Population 4-6
+    #         0                   5
+    box13 = [ 0, -4, -4, -3, -3, -3, -2, -2, -2, -2,
+             -1, -1, -1, -1, -1,  0,  1,  1,  1,  1,
+              1,  2,  2,  2,  2,  2,  3,  3,  3,  3,
+             ]
+
+    # Box 14 Population-Quality of Life 6-3
+    #         0                   5
+    box14 = [ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+              0,  0,  0,  0,  0,  0, -1, -1, -1, -1,
+             -1, -1, -1, -1, -1, -1, -2, -2, -2, -2,
+             -2, -3, -3, -3, -3, -3, -3, -3, -3, -4,
+             -4, -4, -4, -5, -5, -6, -7, -8,-10,-10,
+             ]
+
+    # Box A (=15) Population-Action points 6-9
+    #         0                   5
+    boxA  = [ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+              1,  1,  1,  1,  1,  1,  1,  2,  2,  2,
+              2,  2,  3,  3,  3,  3,  4,  4,  4,  4,
+              5,  5,  5,  5,  6,  6,  6,  6,  7,  7,
+              7,  7,  8,  8,  8,  8,  9,  9,  9,  9,
+             ]
+
+    # Box B (=16) Politics-Action points 7-9
+    #         0                   5                 (argument has +10 added)
+    boxB  = [-5, -2, -1, -1, -1, -1, -1, -1,  0,  0,
+              0,  0,  0,  0,  0,  0,  0,  0,  1,  1,
+              1,  1,  1,  1,  1,  1,  1,  1,  1,  1,
+              1,  1,  2,  2,  2,  2,  2,  2,  2,  2,
+              2,  3,  3,  3,  3,  3,  3,  3,  3,  3,
+             ]
+
+    # Box C Production-Action points 1-9
+    #         0                   5
+    boxC  = [ 0, -4, -3, -2, -1,  0,  2,  2,  3,  3,
+              3,  4,  4,  4,  5,  5,  5,  6,  6,  6,
+              7,  7,  8,  8,  9,  9, 10, 10, 11, 11,
+             ]
+
+    # Box D Quality of Life-Action points 3-9
+    #         0                   5
+    boxD  = [-6, -6, -4, -2,  0,  0,  1,  1,  1,  2,
+              2,  2,  2,  2,  2,  2,  2,  2,  3,  3,
+              3,  3,  3,  4,  4,  4,  4,  5,  5,  5,
+             ]
+
+    # Box V: Multiplier for boxA as a function of production 1
+    #         0                   5
+    boxV  = [-4, -4, -3, -2, -2, -1, -1,  0,  0,  1,
+              1,  1,  1,  1,  1,  1,  1,  1,  1,  1,
+              1,  1,  1,  1,  1,  1,  1,  1,  1,  1,
+             ]
+
+    # Box W: Multiplier for box13 as a function of Population 6
+    #         0                   5
+    boxW  = [ 0,  0,  1,  1,  1,  1,  1,  1,  1,  1,
+              1,  1,  1,  1,  1,  2,  2,  2,  2,  2,
+              2,  2,  2,  2,  2,  2,  2,  2,  2,  2,
+              2,  2,  2,  2,  2,  2,  3,  3,  3,  3,
+              3,  3,  3,  3,  3,  3,  3,  3,  3,  3,
+             ]
+
+    def get_box1(sanitation: int):
+        return GetBoxes.box1[sanitation]
+
+    def get_box2(sanitation: int):
+        return GetBoxes.box2[sanitation]
+
+    def get_box3(production: int):
+        return GetBoxes.box3[production]
+
+    def get_box4(production: int):
+        return GetBoxes.box4[production]
+
+    def get_box5(environment: int):
+        return GetBoxes.box5[environment]
+
+    def get_box6(environment: int):
+        return GetBoxes.box6[environment]
+
+    def get_box7(education: int):
+        return GetBoxes.box7[education]
+
+    def get_box8(education: int):
+        return GetBoxes.box8[education]
+
+    def get_box9(education: int, extra_points):
+        return GetBoxes.box9[education] if education < 21 else extra_points
+
+    def get_box10(quality_of_life: int):
+        return GetBoxes.box10[quality_of_life]
+
+    def get_box11(quality_of_life: int):
+        return GetBoxes.box11[quality_of_life]
+
+    def get_box12(quality_of_life: int):
+        return GetBoxes.box12[quality_of_life]
+
+    def get_box13(population_growth: int):
+        return GetBoxes.box13[population_growth]
+
+    def get_box14(population: int):
+        return GetBoxes.box14[population]
+
+    def get_boxA(population: int):
+        return GetBoxes.boxA[population]
+
+    def get_boxB(politics: int):
+        return GetBoxes.boxB[politics + 10]
+
+    def get_boxC(production: int):
+        return GetBoxes.boxC[production]
+
+    def get_boxD(quality_of_life: int):
+        return GetBoxes.boxD[quality_of_life]
+
+    def get_boxV(production: int):
+        return GetBoxes.boxV[production]
+
+    def get_boxW(population: int):
+        return GetBoxes.boxW[population]
+
+
+class OekoEnv(gym.Env):
+    """
+        This class realizes the environment for the game Ökolopoly.
+
+        The environment is based on package `gymnasium==1.2.2` as `gym`.
+
+        Method ``step`` returns the five elements ``obs, reward, terminated, truncated, info`` where
+        always ``truncated=False`` (no episode is truncated) and thus ``terminated`` is equivalent to ``done``.
+
+        Dictionary **info** has the following key-value pairs:
+
+        - **balance (always)**: the game balance formula :math:`B` that is valid for round :math:`r \in [10,30]` is also applied to all other rounds outside this range
+        - **balance_numerator (always)**: the numerator of this formula, valid for round :math:`r \in [10,30]`, is also applied to all other rounds outside this range
+        - **balance**: `info['balance (always)']` if round :math:`r \in [10,30]`, 0 else
+        - **balance_numerator**: `info['balance_numerator (always)']` if round :math:`r \in [10,30]`, 0 else
+        - **round**: the number of rounds :math:`r` played
+        - **done_reason**: string with the reason for termination (`None` if not yet terminated)
+        - **done_reason_detail**: string with further info
+        - **valid_move**: ``False`` if the action points were distributed in a way that is not allowed: (a) action points outside allowed range ``[0,self.V[self.POINTS]]`` or (b) the actions attributed to ``i`` are outside allowed range ``[self.Vmin[i],self.Vmax[i]]``. Otherwise, ``valid_move=True``.
+        - **invalid_move_info**: string describing the reason for invalid move
+
+    """
+    SANITATION        = 0
+    PRODUCTION        = 1
+    EDUCATION         = 2
+    QUALITY_OF_LIFE   = 3
+    POPULATION_GROWTH = 4
+    ENVIRONMENT       = 5
+    POPULATION        = 6
+    POLITICS          = 7
+    ROUND             = 8
+    POINTS            = 9
+
+    V_NAMES = [
+        "Sanitation",
+        "Production",
+        "Education",
+        "Quality of Life",
+        "Population Growth",
+        "Environment",
+        "Population",
+        "Politics",
+        "Round",
+        "Points",
+    ]
+
+    ACT_NAMES = [
+        'SANITATION',
+        'PRODUCTION',
+        'EDUCATION',
+        'QUALITY OF LIFE',
+        'POPULATION GROWTH',
+        'EXTRA',
+    ]
+
+    OBS_NAMES = V_NAMES[:-2]
+
+    def __init__(self, render_mode=None, language="en"):
+        """
+        Constructor OekoEnv
+
+        :param render_mode: ``"human"`` or ``None``. If ``"human"``, then visualize (to the human observer)  in a
+            simplified bar-chart GUI the actions  of the agent and the observations of the environment after each step.
+            If ``None``, just play an episode on the console.
+        :param language:    ``"en"`` or ``"de"``
+        """
+        assert language in ["de", "en"]
+        self.render_mode = render_mode
+        self.language = language
+        self.window = None
+        self.clock = None
+        self.viewer_w = None
+        self.viewer_h = None
+        self.dtl = dtl = dict_translate(language)
+        self.etl = etl = env_translate(language)
+        # print("TEST DTL: " + dtl["APoints"])
+
+        self.last_v = None
+        self.init_v = np.array([
+             1,  # 0 Sanitation
+            12,  # 1 Production
+             4,  # 2 Education
+            10,  # 3 Quality of Life
+            20,  # 4 Population Growth
+            13,  # 5 Environment
+            21,  # 6 Population
+             0,  # 7 Politics
+             0,  # 8 Round
+             8,  # 9 Points
+        ])
+
+        #                      0   1   2   3   4   5   6    7   8   9
+        #                      S  Pr  Ed  Q   PG  En  Pop  Pol  R  AP
+        self.Vmin = np.array([ 1,  1,  1,  1,  1,  1,  1, -10,  0,  0])
+        self.Vmax = np.array([29, 29, 29, 29, 29, 29, 48,  37, 30, 36])
+
+        #                      0   1   2   3   4   5
+        #                      S  Pr  Ed   Q  PG  SC
+        self.Amin = np.array([ 0,-28,  0,  0,  0, -5])
+        self.Amax = np.array([28, 28, 28, 28, 28,  5])
+
+        self.action_space = spaces.MultiDiscrete([
+            29,  # 0 Sanitation
+            57,  # 1 Production
+            29,  # 2 Education
+            29,  # 3 Quality of Life
+            29,  # 4 Population Growth
+            11,  # 5 box9 Education > Population Growth
+        ])
+
+        self.observation_space = spaces.MultiDiscrete([
+            29,  # 0 Sanitation
+            29,  # 1 Production
+            29,  # 2 Education
+            29,  # 3 Quality of Life
+            29,  # 4 Population Growth
+            29,  # 5 Environment
+            48,  # 6 Population
+            48,  # 7 Politics
+            31,  # 8 Round
+            37,  # 9 Action points for next round
+        ])
+
+        self.done = False
+        self.done_info = ''
+        self.done_reason_detail = ''
+        self.info = dict()
+
+    # --- should be obsolete after migrating to gymnasium ---
+    # def seed(self, seed):
+    #     """Dummy method needed by stable baselines3 when passing seed to model.
+    #     The Oekolopoly environment is entirely deterministic"""
+    #     pass
+
+    def close(self):
+        if self.window is not None:
+            pygame.display.quit()
+            pygame.quit()
+            self.window = None
+        if self.clock is not None:
+            self.clock = None
+
+    def render(self):
+        if self.window is None and self.render_mode == "human":
+            self.viewer_w = 500
+            self.viewer_h = 556
+            pygame.init()
+            pygame.display.init()
+            self.window = pygame.display.set_mode(
+                (self.viewer_w, self.viewer_h))
+            self.font = pygame.font.SysFont(None, 24)
+
+        if self.clock is None and self.render_mode == "human":
+            self.clock = pygame.time.Clock()
+
+        canvas = pygame.Surface((self.viewer_w, self.viewer_h))
+        canvas.fill((255, 255, 255))
+
+        t      = 0.0
+        t_step = 0.1  # speed of animation
+        t_end  = 3.0
+
+        # print("Action:", self.curr_action)
+        if self.done: print(f"Done: {self.done_info}{self.done_reason_detail}")
+
+        while t < t_end:
+            # with argument t, we let the bars slowly grow from previous to current action/observ (0 <= t < 1),
+            # then we pause for 2 'sec' (1 <= t < 3) to display the current action/observ:
+            self.render_action(canvas, 50,  70, min(t, 1.0))  # 2nd bar chart, A (positionHorizontal, positionVertical, time)
+            self.render_observ(canvas, 50, 256, min(t, 1.0))  # 1st bar chart, V
+            self.render_rounds(canvas,  5, 541, min(t, 1.0))  # progress bar, shows number of round
+
+            if self.render_mode == "human":
+                # The following line copies our drawings from `canvas` to the visible window
+                self.window.blit(canvas, canvas.get_rect())
+                act_str, obs_str = self.act_obs_str()
+                for i in range(len(act_str)):
+                    self.render_text(act_str[i], 55+i*50, 70-20, (0,0,255))
+                for i in range(len(obs_str)):
+                    self.render_text(obs_str[i], 55+i*50, 256-20, (255,0,0))
+                rounds_str = ["0", "5", "10", "15", "20", "25", "30", ]
+                for i in range(len(rounds_str)):
+                    self.render_text(rounds_str[i], 5+i*79, 541-20, (20,20,20))
+                pygame.event.pump()
+                pygame.display.update()
+                self.clock.tick(25)     # wait 25 msec --> a step has 30*25 = 750 msec duration in GUI
+
+            t += t_step
+
+    def act_obs_str(self):
+        if self.language == "en":
+            act_str = ["R", "Pr", "E", "QL", "RR", "extra"]
+            # Redevelop, Production, Education, Quality of Life, Reproduction Rate, extra pts special case
+        elif self.language == "de":
+            act_str = ["S", "Pr", "A", "LQ", "V", "extra"]
+            # Sanierung, Produktion, Aufklärung, Lebensqualität, Vermehrungsrate, Extrapunkte Spezialfall
+        else:
+            raise RuntimeError(f"language = {self.language} is not allowed")
+        if self.language == "en":
+            obs_str = ["R", "Pr", "E", "QL", "RR", "EnvD", "Pop", "P"]
+            # R, Pr, E, QL, RR as in act_str, Environ.Damage, Population, Politics
+        elif self.language == "de":
+            obs_str = ["S", "Pr", "A", "LQ", "V", "U", "B", "P"]
+            # S, Pr, A, LQ, V as in act_str, Umweltbelastung, Bevölkerung, Politik
+        else:
+            raise RuntimeError(f"language = {self.language} is not allowed")
+        return act_str, obs_str
+
+    def render_text(self, txt, x, y, col=(0,0,255)):
+        img_a = self.font.render(txt, True, col)
+        self.window.blit(img_a, (x, y))
+
+    def render_rounds(self, canvas, x_offset, y_offset, t):
+        v0 = self.prev_result[self.ROUND]
+        v1 = self.curr_result[self.ROUND]
+        v  = v0 + (v1 - v0) * t         # v slowly glides from v0 to v1 (while t \in [0,1])
+
+        x = x_offset
+        y = y_offset
+        w = 480
+        h = 10
+
+        # draw the light gray background rect for the rounds area:
+        pygame.draw.rect(
+            canvas,
+            (int(255*0.94), int(255*0.94), int(255*0.94)),  # light gray
+            pygame.Rect(x, y, w, h)
+        )
+
+        # draw the dark gray bar 'rounds': How much of Vmax[self.ROUND] = 30 is the current round?
+        w = int(v / self.Vmax[self.ROUND] * w)
+
+        pygame.draw.rect(
+            canvas,
+            (int(255*0.6), int(255*0.6), int(255*0.6)),  # dark gray
+            pygame.Rect(x, y, w, h)
+        )
+
+    def render_action(self, canvas, x_offset, y_offset, t):
+        w = 40         # width of each blue action bar
+        x_stride = 50  # distance between start of one to middle of another, distance = 50 - 40
+        h_step = 8     # scale
+
+        # draw the light gray background rect for the action area
+        bg_x = x_offset - 20
+        bg_y = y_offset
+        bg_w = x_stride * len(self.ACT_NAMES) + 20 * 2
+        bg_h = 10 * h_step
+        bg_h_neg = 7 * h_step
+        pygame.draw.rect(
+            canvas,
+            (int(255*0.94), int(255*0.94), int(255*0.94)),
+            pygame.Rect(bg_x, bg_y, bg_w, bg_h + bg_h_neg)
+        )
+        pygame.draw.rect(               # dark gray zero line
+            canvas,
+            (20,20,20),
+            pygame.Rect(bg_x, bg_y + bg_h_neg, bg_w, 1)
+        )
+
+        # draw the blue action bars
+        for i in range(len(self.ACT_NAMES)):
+            x = i * x_stride + x_offset
+            y = y_offset + bg_h_neg
+            if i == 5:
+                dummy = 0
+            v0 = self.prev_action[i]
+            v1 = self.curr_action[i]
+            v  = v0 + (v1 - v0) * t     # v slowly glides from v0 to v1 (while t \in [0,1])
+            h  = int(v * h_step)
+            if h < 0:               # negative action: start the bar at y-h (the negative upper point) and
+                y = y + h           # let it have the height abs(h)
+            pygame.draw.rect(
+                canvas,
+                (int(255*0.2), int(255*0.2), int(255*1.)),
+                pygame.Rect(x, y, w, abs(h))
+            )
+
+    def render_observ(self, canvas, x_offset, y_offset, t):
+        w = 40          # width of each observation bar
+        x_stride = 50
+        h_step = 8
+
+        # draw the light gray background rect for the observation area
+        bg_x = x_offset - 20
+        bg_y = y_offset
+        bg_w = x_stride * len(self.OBS_NAMES) + 20 * 2
+        bg_h = 29 * h_step
+        pygame.draw.rect(
+            canvas,
+            (int(255*0.94), int(255*0.94), int(255*0.94)),
+            pygame.Rect(bg_x, bg_y, bg_w, bg_h)
+        )
+
+        # draw the colored observation bars:
+        # each bar has height 0 if v = Vmin[i] and height 29*h_step if v=Vmax[i]
+        for i in range(len(self.OBS_NAMES)):
+            x = i * x_stride + x_offset
+            y = y_offset
+
+            v0 = self.prev_result[i]
+            v1 = self.curr_result[i]
+            v  = v0 + (v1 - v0) * t          # v slowly glides from v0 to v1 (while t \in [0,1])
+            # v_n \in [0,1] is the normalized v, since for each i holds: v \in [Vmin[i], Vmax[i]]
+            v_n = (v - self.Vmin[i]) / (self.Vmax[i] - self.Vmin[i])
+            h  = int(v_n * 29 * h_step)
+
+            # red-channel r:   1 if v_n=0 or 1, 0 if v_n=0.5 ("v"-form)
+            # green-channel g: 1 if v_n=0.5, 0 if v_n=0 or 1 (flipped "v"-form = hat-form)
+            # --> the color is green in the middle, red at the extremes, and green-red-brownish in between
+            r = abs((v_n - 0.5) * 2)
+            g = 1 - r
+            pygame.draw.rect(
+                canvas,
+                (int(255*r), int(255*g), 0),
+                pygame.Rect(x, y, w, h)
+            )
+
+    def update_values(self, action):
+
+        OOR = self.etl[" out of allowed range"]
+        done = False
+        done_info = None
+        done_reason_detail = None
+        extra_points = action[5]
+
+        # Update V and boxes
+        box1 = gb.get_box1(self.clip(self.SANITATION))
+        if not done:
+            self.V[self.ENVIRONMENT] += box1
+            if self.V[self.ENVIRONMENT] not in range(1, 30):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.ENVIRONMENT] > 29 else self.etl[" too low. "]
+                done_info = self.dtl["EnvirDamage"] + l
+                done_reason_detail = f"{self.V[self.ENVIRONMENT]} {OOR} (1, ..., 29)."
+
+        if not done:
+            box2 = gb.get_box2(self.clip(self.SANITATION))
+            self.V[self.SANITATION] += box2
+            if self.V[self.SANITATION] not in range(1, 30):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.SANITATION] > 29 else self.etl[" too low. "]
+                done_info = self.dtl["Redevelop"] + l
+                done_reason_detail = f"{self.V[self.SANITATION]} {OOR} (1, ..., 29)."
+
+        if not done:
+            box3 = gb.get_box3(self.clip(self.PRODUCTION))
+            self.V[self.PRODUCTION] += box3
+            if self.V[self.PRODUCTION] not in range(1, 30):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.PRODUCTION] > 29 else self.etl[" too low. "]
+                done_info = self.dtl["Production"] + l
+                done_reason_detail = f"{self.V[self.SANITATION]} {OOR} (1, ..., 29)."
+
+        if not done:
+            box4 = gb.get_box4(self.clip(self.PRODUCTION))
+            self.V[self.ENVIRONMENT] += box4
+            if self.V[self.ENVIRONMENT] not in range(1, 30):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.ENVIRONMENT] > 29 else self.etl[" too low. "]
+                done_info = self.dtl["EnvirDamage"] + l
+                done_reason_detail = f"{self.V[self.ENVIRONMENT]} {OOR} (1, ..., 29)."
+
+        if not done:
+            box5 = gb.get_box5(self.clip(self.ENVIRONMENT))
+            self.V[self.ENVIRONMENT] += box5
+            if self.V[self.ENVIRONMENT] not in range(1, 30):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.ENVIRONMENT] > 29 else self.etl[" too low. "]
+                done_info = self.dtl["EnvirDamage"] + l
+                done_reason_detail = f"{self.V[self.ENVIRONMENT]} {OOR} (1, ..., 29)."
+
+        if not done:
+            box6 = gb.get_box6(self.clip(self.ENVIRONMENT))
+            self.V[self.QUALITY_OF_LIFE] += box6
+            if self.V[self.QUALITY_OF_LIFE] not in range(1, 30):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.QUALITY_OF_LIFE] > 29 else self.etl[" too low. "]
+                done_info = self.dtl["QualityOfLife"] + l
+                done_reason_detail = f"{self.V[self.QUALITY_OF_LIFE]} {OOR} (1, ..., 29)."
+
+        if not done:
+            box7 = gb.get_box7(self.clip(self.EDUCATION))
+            self.V[self.EDUCATION] += box7
+            if self.V[self.EDUCATION] not in range(1, 30):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.EDUCATION] > 29 else self.etl[" too low. "]
+                done_info = self.dtl["Enlightenment"] + l
+                done_reason_detail = f"{self.V[self.EDUCATION]} {OOR} (1, ..., 29)."
+
+        if not done:
+            box8 = gb.get_box8(self.clip(self.EDUCATION))
+            self.V[self.QUALITY_OF_LIFE] += box8
+            if self.V[self.QUALITY_OF_LIFE] not in range(1, 30):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.QUALITY_OF_LIFE] > 29 else self.etl[" too low. "]
+                done_info = self.dtl["QualityOfLife"] + l
+                done_reason_detail = f"{self.V[self.QUALITY_OF_LIFE]} {OOR} (1, ..., 29)."
+
+        if not done:
+            if   self.V[self.EDUCATION] in range(21, 24): extra_points = max(-3, min(3, extra_points))
+            elif self.V[self.EDUCATION] in range(24, 28): extra_points = max(-4, min(4, extra_points))
+            elif self.V[self.EDUCATION] in range(28, 30): extra_points = max(-5, min(5, extra_points))
+            else:  # i.e. if self.V[self.EDUCATION] < 21:
+                extra_points = 0
+            box9 = gb.get_box9(self.V[self.EDUCATION], extra_points)
+            self.V[self.POPULATION_GROWTH] += box9
+            if self.V[self.POPULATION_GROWTH] not in range(1, 30):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.POPULATION_GROWTH] > 29 else self.etl[" too low. "]
+                done_info = self.dtl["ReproRate"] + l
+                done_reason_detail = f"{self.V[self.POPULATION_GROWTH]} {OOR} (1, ..., 29)."
+
+        if not done:
+            box10 = gb.get_box10(self.clip(self.QUALITY_OF_LIFE))
+            self.V[self.QUALITY_OF_LIFE] += box10
+            if self.V[self.QUALITY_OF_LIFE] not in range(1, 30):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.QUALITY_OF_LIFE] > 29 else self.etl[" too low. "]
+                done_info = self.dtl["QualityOfLife"] + l
+                done_reason_detail = f"{self.V[self.QUALITY_OF_LIFE]} {OOR} (1, ..., 29)."
+
+        if not done:
+            box11 = gb.get_box11(self.clip(self.QUALITY_OF_LIFE))
+            self.V[self.POPULATION_GROWTH] += box11
+            if self.V[self.POPULATION_GROWTH] not in range(1, 30):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.POPULATION_GROWTH] > 29 else self.etl[" too low. "]
+                done_info = self.dtl["ReproRate"] + l
+                done_reason_detail = f"{self.V[self.POPULATION_GROWTH]} {OOR} (1, ..., 29)."
+
+        if not done:
+            box12 = gb.get_box12(self.clip(self.QUALITY_OF_LIFE))
+            self.V[self.POLITICS] += box12
+            if self.V[self.POLITICS] not in range(-10, 38):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.POLITICS] > 37 else self.etl[" too low. "]
+                done_info = self.dtl["Politics"] + l
+                done_reason_detail = f"{self.V[self.POLITICS]} {OOR} (-10, ..., 37)."
+
+        if not done:
+            box13 = gb.get_box13(self.clip(self.POPULATION_GROWTH))
+            boxW  = gb.get_boxW(self.clip(self.POPULATION))
+            self.V[self.POPULATION] += box13 * boxW
+            if self.V[self.POPULATION] not in range(1, 49):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.POPULATION] > 48 else self.etl[" too low. "]
+                done_info = self.dtl["Population"] + l
+                done_reason_detail = f"{self.V[self.POPULATION]} {OOR} (1, ..., 48)."
+
+        if not done:
+            box14 = gb.get_box14(self.clip(self.POPULATION))
+            self.V[self.QUALITY_OF_LIFE] += box14
+            if self.V[self.QUALITY_OF_LIFE] not in range(1, 30):
+                done = True
+                l = self.etl[" too high. "] if self.V[self.QUALITY_OF_LIFE] > 29 else self.etl[" too low. "]
+                done_info = self.dtl["QualityOfLife"] + l
+                done_reason_detail = f"{self.V[self.QUALITY_OF_LIFE]} {OOR} (1, ..., 29)."
+
+        return self.V, done, done_info, done_reason_detail
+
+    def clip(self, s: int):
+        v = min(max(self.V[s], int(self.Vmin[s])), int(self.Vmax[s]))
+        return v
+
+    def step(self, action):
+        clipping = True
+        return self.__inner_step(action, clipping)
+
+    def step_w_o_clip(self, action):
+        clipping = False
+        return self.__inner_step(action, clipping)
+
+    def __inner_step(self, action, clipping=True):
+        """
+            Realized as inner class because step(self,action) does not allow extra arguments.
+
+            Note that ``obs = self.V - self.Vmin``
+
+        :param action:   the action to perform
+        :param clipping: whether to clip the values of ``self.V`` or not
+        :return:         ``obs, reward, terminated, truncated, info``
+        """
+        assert self.action_space.contains(action), f"Action not in action_space: {action}"
+
+        # Transform action space
+        action = action + self.Amin
+        self.prev_action = self.curr_action
+        self.curr_action = action.copy()
+
+        # Init
+        self.done = False
+        truncated = False
+        used_points = 0
+
+        # Sum points from action
+        used_points += action[self.SANITATION]
+        used_points += abs(action[self.PRODUCTION])
+        used_points += action[self.EDUCATION]
+        used_points += action[self.QUALITY_OF_LIFE]
+        used_points += action[self.POPULATION_GROWTH]
+
+        if used_points < 0 or used_points > self.V[self.POINTS]:
+            self.done = True
+            if used_points < 0:
+                done_reason = "Tried to use negative amount of action points. "
+            else:   # i.e. if used_points > self.V[self.POINTS]:
+                done_reason = "Tried to exceed available amount of action points. "
+            # done_reason += f"Tried to use {used_points} action points, but only between 0 and {self.V[self.POINTS]} are available"
+            done_reason_detail = f"{used_points} not in (0, ..., {self.V[self.POINTS]})"
+            return self.obs, 0, self.done, truncated, {'balance (always)': self.balance_always,
+                                                       'balance_numerator (always)': self.balance_numerator_always,
+                                                       'balance': self.balance,
+                                                       'balance_numerator': self.balance_numerator,
+                                                       'round': self.V[self.ROUND],
+                                                       'done_reason': done_reason,
+                                                       'done_reason_detail': done_reason_detail,
+                                                       'valid_move': False,
+                                                       'invalid_move_info': "Invalid number of action points"}
+        assert 0 <= used_points <= self.V[self.POINTS], \
+            f"Action takes too many points: action={action} POINTS={self.V[self.POINTS]})"
+
+        for i in range(5):
+            if self.V[i] + action[i] not in range(self.Vmin[i], self.Vmax[i] + 1):
+                self.done = True
+                if self.V[i] + action[i] < self.Vmin[i]:
+                    done_reason = f"Distribution of action points pushes {self.V_NAMES[i]} below limit. "
+                else:   # i.e. if self.V[i] + action[i] > self.Vmax[i]:
+                    done_reason = f"Distribution of action points pushes {self.V_NAMES[i]} above limit. "
+                done_reason_detail = f"{self.V[i] + action[i]} action points are not in ({self.Vmin[i]}, ..., {self.Vmax[i]})"
+                inval_m_info = f"Invalid number of action points assigned to {self.V_NAMES[i]}."
+                return self.obs, 0, self.done, truncated, {'balance (always)': self.balance_always,
+                                                           'balance_numerator (always)': self.balance_numerator_always,
+                                                           'balance': self.balance,
+                                                           'balance_numerator': self.balance_numerator,
+                                                           'round': self.V[self.ROUND],
+                                                           'done_reason': done_reason,
+                                                           'done_reason_detail': done_reason_detail,
+                                                           'valid_move': False,
+                                                           'invalid_move_info': inval_m_info,
+                                                           }
+            assert (self.V[i] + action[i]) in range(self.Vmin[i], self.Vmax[i] + 1), \
+                    f"Action puts region out of action[{i}]: action={action} V={self.V}"
+
+        # The turn is valid
+
+        for i in range(5): self.V[i] += action[i]
+
+        # Update boxes and V accordingly
+        self.V, self.done, self.done_info, self.done_reason_detail = self.update_values(action)
+
+        # Update points and round
+        self.V[self.POINTS] -= used_points
+        self.V[self.ROUND]  += 1
+
+        # Clip values if not in range
+        if clipping:
+            for i in range(8):
+                if self.V[i] not in range(self.Vmin[i], self.Vmax[i] + 1):
+                    self.V[i] = max(self.Vmin[i], min(self.Vmax[i], self.V[i]))
+                    self.done = True
+
+        if self.V[self.ROUND] == 30:
+            self.done = True
+            self.done_info = self.etl["MaxNumRoundsReached"]
+            self.done_reason_detail = f" {self.dtl['Round']} {self.V[self.ROUND]}"
+
+        # Points for next round
+        if self.done:
+            self.V[self.POINTS] = 0
+        else:
+            boxA = gb.get_boxA(self.clip(self.POPULATION))
+            boxB = gb.get_boxB(self.clip(self.POLITICS))
+            boxC = gb.get_boxC(self.clip(self.PRODUCTION))
+            boxV = gb.get_boxV(self.clip(self.PRODUCTION))
+            boxD = gb.get_boxD(self.clip(self.QUALITY_OF_LIFE))
+
+            self.V[self.POINTS] += boxA * boxV
+            self.V[self.POINTS] += boxB
+            self.V[self.POINTS] += boxC
+            self.V[self.POINTS] += boxD
+
+        OOR = self.etl[" out of allowed range"]
+        if self.V[self.POINTS] < 0:
+            self.done = True
+            self.done_info = self.etl["NumAPointsTooLow"]+". "
+            self.done_reason_detail = f"{self.V[self.POINTS]} {OOR} (0, ..., 36)."
+            if clipping: self.V[self.POINTS] = 0            # /2025/12/11/WK/ Bug fix: added 'if clipping' to enforce
+                                                            # that a step_w_o_clip (preview mode!) will not clip the
+                                                            # action points and will display the correct value change
+        if self.V[self.POINTS] > 36:
+            self.done = True
+            self.done_info = self.etl["NumAPointsTooHigh"]+". "
+            self.done_reason_detail = f"{self.V[self.POINTS]} {OOR} (0, ..., 36)."
+            if clipping: self.V[self.POINTS] = 36           # /2025/12/11/WK/ Bug fix: added 'if clipping' (see above)
+
+        boxD = gb.get_boxD(self.clip(self.QUALITY_OF_LIFE))
+        a = float((boxD * 3 + self.clip(self.POLITICS)) * 10)
+        b = float(self.V[self.ROUND] + 3)
+        self.balance_numerator_always = int(a)
+        self.balance_always = a / b
+
+        # Transform V in obs
+        self.obs = self.V - self.Vmin
+        if clipping:
+            assert self.observation_space.contains(self.obs), f"obs not in observation_space: obs={self.obs}"
+
+        if self.V[self.ROUND] in range(10, 31):
+            self.balance = self.balance_always
+            self.balance_numerator = self.balance_numerator_always
+        else:
+            self.balance = 0
+            self.balance_numerator = 0
+
+        if self.done and self.V[self.ROUND] in range(10, 31):
+            reward = self.balance
+        else:
+            reward = 0
+
+        self.prev_result = self.curr_result
+        self.curr_result = self.V.copy()
+
+        self.last_v = self.V.copy()
+
+        if self.render_mode == "human":
+            self.render()
+
+        return self.obs, reward, self.done, truncated, {'balance (always)': self.balance_always,
+                                                        'balance_numerator (always)': self.balance_numerator_always,
+                                                        'balance': self.balance,
+                                                        'balance_numerator': self.balance_numerator,
+                                                        'round': self.V[self.ROUND],
+                                                        'done_reason': self.done_info,
+                                                        'done_reason_detail': self.done_reason_detail,
+                                                        'valid_move': True,
+                                                        'invalid_move_info': ''}
+
+    def get_initial_v(self):
+        return self.init_v.copy()
+
+    def set_v(self, init_v):
+        self.init_v = init_v
+
+    def reset(self, options=None, seed=None):
+        if options is not None and "v" in options:
+            self.V = np.array(options["v"])  # non-default initial values v
+        else:
+            self.V = self.get_initial_v()
+
+        self.curr_action = np.zeros(self.action_space.shape[0], 'int64')
+        self.curr_result = self.V.copy()
+
+        self.done = False
+        self.done_info = ''
+        self.done_reason_detail = ''
+
+        boxD = gb.get_boxD(self.clip(self.QUALITY_OF_LIFE))
+        a = float((boxD * 3 + self.V[self.POLITICS]) * 10)
+        b = float(self.V[self.ROUND] + 3)
+        self.balance_numerator_always = int(a)
+        self.balance_always = a / b
+        self.balance = 0
+        self.balance_numerator = 0
+
+        self.obs = self.V - self.Vmin
+        assert self.observation_space.contains(self.obs), "obs not in observation_space"
+
+        return self.obs, self.info

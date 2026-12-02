@@ -93,6 +93,7 @@ def dict_translate(language):
                "Diagrams": "Diagramme",
                "URLDiags": 'https://wolfgangkonen-oekolopoly-v2.readthedocs.io/en/latest/app_b.html#de-app-diagrams-label',
                "for": "für",
+               "Optimal balance": "Optimale Bilanz",
                }
         return dtl
     if language == "en":
@@ -179,6 +180,7 @@ def dict_translate(language):
                "Diagrams": "Diagrams",
                "URLDiags": 'https://wolfgangkonen-oekolopoly-v2.readthedocs.io/en/latest/app_a.html#app-diagrams-label',
                "for": "for",
+               "Optimal balance": "Optimal balance",
                }
         return dtl
     raise RuntimeError(f"[dict_translate] language = {language} is not supported!")
