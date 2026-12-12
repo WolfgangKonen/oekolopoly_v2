@@ -17,6 +17,13 @@ class OekoEnv(gym.Env):
         Method ``step`` returns the five elements ``obs, reward, terminated, truncated, info`` where
         always ``truncated=False`` (no episode is truncated) and thus ``terminated`` is equivalent to ``done``.
 
+        Note that the relation
+
+        - ``obs = self.V - self.Vmin``
+
+        holds where vector ``self.V`` contains the values of the Ökolopoly sectors in Ökolopoly space, e.g.
+        Sanitation = Redevelop :math:`R \in \{1,...,29\}`.
+
         Dictionary **info** has the following key-value pairs:
 
         - **balance (always)**: the game balance formula :math:`B` that is valid for round :math:`r \in [10,30]` is also applied to all other rounds outside this range

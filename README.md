@@ -23,10 +23,15 @@ It is an update of the former GitHub repo oekolopoly_v1 (developed by R. Raychev
 - `assets/` contains some assets needed for GUI 2.0
 - `bin/` contains some files needed for GUI 2.0
 - `Spielanleitung.pdf`: the original game instructions (in German only) of the game Ökolopoly (invented by F. Vester).
-- `plot_feature.py` plots train and eval curves for specific features
-- `plot_piechart.py` plots piecharts of done reasons
-- `plot_training_deviations.py` similar to `plot_feature.py`
-- `plots/` contains the resulting plot diagrams as PDFs
+- `cgpt/`: logs of LLM investigations (ChatGPT), heuristic agents suggested by LLM
+- `plot_utils/`: several plotting utilities:
+  - `plot_aux_diag.py` plot auxiliary reward
+  - `plot_feature.py` plots train and eval curves for specific features
+  - `plot_pareto.py` plot optimal balance vs. rounds
+  - `plot_piecharts.py` plots piecharts of done reasons
+  - `plot_sector_diag.py` plot sector diagrams
+  - `plot_training_deviations.py` similar to `plot_feature.py`
+- `plots/` contains the resulting plot diagrams as PNGs or PDFs
   
 # How to...
 ## ...install?

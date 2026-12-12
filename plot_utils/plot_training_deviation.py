@@ -21,7 +21,7 @@ fig, axs = plt.subplots(1, len(PLOT_LIST), figsize=(10, 3.33), sharex=True)
 for j, agent in enumerate(pbar := tqdm(AGENTS)):
     pbar.set_description(f"Plotting {agent}")
     obs, act, rew, shape, drl, seed = decode_from_agent_string(agent)
-    df = pd.read_csv(f"./agents/{agent}/train.monitor.csv", header=1)
+    df = pd.read_csv(f"../agents/{agent}/train.monitor.csv", header=1)
 
     df["timestep"] = df["l"].cumsum()
 
@@ -50,5 +50,5 @@ custom_lines = [Line2D([0], [0], color=PL[i], lw=6) for i in range(len(AGENTS))]
 fig.legend(handles=custom_lines, labels=labels, ncol=5, title="Seed",
            loc="center", bbox_to_anchor=(0.5, -0.1))
 plt.subplots_adjust(wspace=0.25)
-plt.savefig("./plots/training_deviations.pdf", bbox_inches="tight")
+plt.savefig("../plots/training_deviations.pdf", bbox_inches="tight")
 plt.close()

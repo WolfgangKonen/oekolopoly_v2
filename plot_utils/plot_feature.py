@@ -84,9 +84,9 @@ def plot_feature_curves(agents: list, feat='balance', window=750):
         pbar.set_description(f"Plotting {agent}")
         obs, act, rew, shape, drl, seed = decode_from_agent_string(agent)
         agt_code = agent_code(obs, act, rew, drl)
-        dt = read_monitor(f"./agents/{agent}/train.monitor.csv")
+        dt = read_monitor(f"../agents/{agent}/train.monitor.csv")
         if dt is None: continue     # with next agent
-        de = read_monitor(f"./agents/{agent}/eval.monitor.csv")
+        de = read_monitor(f"../agents/{agent}/eval.monitor.csv")
         if de is None: continue     # with next agent
 
         dt["timestep"] = dt["l"].cumsum()
@@ -121,7 +121,7 @@ def plot_feature_curves(agents: list, feat='balance', window=750):
     plt.subplots_adjust(wspace=0.25)    # the amount of width reserved for blank space between subplots,
     #                                   # expressed as a fraction of the average axis width
     feat2 = "bal_numer" if feat == "balance_numerator" else feat
-    plot_pdf = f"./plots/train_eval_{feat2}.pdf"
+    plot_pdf = f"../plots/train_eval_{feat2}.pdf"
     plt.savefig(plot_pdf, bbox_inches="tight")
     plt.close()
     print(f"Plot saved to {plot_pdf}")

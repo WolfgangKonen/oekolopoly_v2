@@ -84,6 +84,7 @@ def dict_translate(language):
                "GameOver": "Game over",
                "FinalResult": "Endergebnis",
                "PointsGained": "Punkte erzielt",
+               "GameOverInRound": "Game over in Runde",
                "RoundsSurvived": "Runden überlebt",
                "RoundNo": "Runde Nr.",
                "AttentionGameOver": "Vorsicht! `Game over` mit aktuellem Zug",
@@ -171,6 +172,7 @@ def dict_translate(language):
                "GameOver": "Game over",
                "FinalResult": "Final result",
                "PointsGained": "points gained",
+               "GameOverInRound": "Game over in round",
                "RoundsSurvived": "rounds survived",
                "RoundNo": "Round #",
                "AttentionGameOver": "Attention! `Game over` with actual move",
@@ -272,14 +274,14 @@ def dict_help_screens(language):
                         "Runde ab und die verteilten Aktionspunkte werden angewendet.\n"
                         "Einige der Bereiche haben Auswirkungen auf andere und diese\n"
                         "Auswirkungen werden mit Abschluss der Runde zusätzlich eintreten!",
-               "hs5.0": "Der Spezialfall tritt ein, wenn `Aufklärung` einen Wert von 20 oder mehr erreicht hat.\n"
+               "hs5.0": "Der Spezialfall tritt ein, wenn `Aufklärung` einen Wert von 21 oder mehr erreicht hat.\n"
                         "Nun kann man die Vermehrungsrate an einem weiteren Ort anpassen. Und vor allem:\n"
                         "Man kann nun auch negative Änderungen für die Vermehrungsrate eintragen!\n"
                         "Der weitere Vorteil:\n"
-                        "Es werden keine Aktionspunkte benötigt! \n"
-                        "Die Einschränkung:\n"
-                        "Der Spezialfall erlaubt Änderungen von -3 bis +3 nur, wenn `Aufklärung` > 19, \n"
-                        "von -4 bis + 4 wenn > 23 und von -5 bis +5 wenn > 27. Siehe Grafik.",
+                        "Die Spezialfall-Punkte kosten keine Aktionspunkte! \n"
+                        "Die Einschränkung: Die Spezialfall-Punkte haben nur dann Wirkung, wenn Aufklärung > 20.\n"
+                        "Sie werden auf [-3,..,+3] geclippt und angewandt, wenn Aufklärung = 21,22,23, auf [-4,..,+4]\n"
+                        "wenn sie = 24,25,26,27 ist und auf [-5,..,+5], wenn sie = 28,29 ist. Siehe Grafik.",
                "hs6.0": "Das ist die Konsole. Hier wird nach dem Ende eines Spiels Feedback gegeben:\n"
                         "Warum das Spiel zu Ende ist und wie viele Punkte man erzielt hat.",
                "hs7.0": "Mit Button `Spielanleitung` öffnet sich die originale\n"
@@ -382,14 +384,14 @@ def dict_help_screens(language):
                         "round and the distributed action points are applied.\n"
                         "Some of the sectors have effects on others, and these\n"
                         "effects will also occur at the end of the round!",
-               "hs5.0": "The special case occurs when `Education` has reached a value of 20 or higher.\n"
+               "hs5.0": "The special case occurs when `Education` has reached a value of 21 or higher.\n"
                         "Now you can adjust `Reproduction rate` in another location. And most importantly:\n"
                         "You can now also enter negative changes for the reproduction rate!\n"
                         "The additional advantage:\n"
-                        "No action points are needed! \n"
-                        "The restriction:\n"
-                        "The special case allows changes from -3 to +3 only if `Education` > 19, \n"
-                        "from -4 to +4 if it is > 23 and from -5 to +5 if it is > 27. See diagram.",
+                        "The special case points do not cost any action points! \n"
+                        "The restriction: The special case points are only effective, if Education is 21 or higher. \n"
+                        "They are clipped to [-3,..,+3] and applied, if Education = 21,22,23, clipped to [-4,..,+4] \n"
+                        "if it is = 24,25,26,27 and to [-5,..,+5]  if it is = 28,29. See diagram.",
                "hs6.0": "This is the console. Feedback is provided here after the end of a game:\n"
                         "Why the game is over and how many points you have scored.",
                "hs7.0": "Button `Game instructions` opens the original game instructions of the\n"

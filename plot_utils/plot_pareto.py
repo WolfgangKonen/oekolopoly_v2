@@ -1,8 +1,9 @@
 """
     Plot diagram of optimal balance as function of rounds.
 
-    The diagram is a bit like a Pareto front, because each round has its associated optimal balance.
-    Optionally, plot also 2 thin lines for reduced Politics count.
+    In some ways, the diagram resembles a Pareto front, since the achievable optimal balance decreases
+    as the number of rounds increases.
+    Optionally, plot also thin lines for reduced Politics values.
 
     Language support for both "en" and "de".
 """
@@ -19,14 +20,15 @@ opt_d = 5           # optimal value for D (if QL=29)
 opt_bal_numer = 10*(opt_p + 3*opt_d)
 
 
-def inner_plot(ax, language, axfont=10, tickfont=10):
+def inner_plot(ax, language, redu_max=8, axfont=10, tickfont=10):
     """
-    Helper function for PDF plotter and PNG plotter of sector diagrams.
+    Helper function for PNG plotter (or perhaps later PDF plotter).
 
-    The font size defaults are the appropriate ones for the PDF plotter.
+    The font size defaults are the appropriate ones for the PNG plotter.
 
     :param ax:      the ``Axes`` object
     :param language: either ``"de"`` or ``"en"``, controls the language of the axis labels
+    :param redu_max: reduce Politics``P`` from ``P=39`` (thick line) to ``P=39-redu_max`` (thin lines) in steps of 4
     :param axfont:  fontsize for axis labels
     :param tickfont: fontsize for tick labels
     """
@@ -35,7 +37,7 @@ def inner_plot(ax, language, axfont=10, tickfont=10):
     xv = [round(k)-0.5 for k in np.arange(10.25, 31.25, 0.5)]    # [10, 11, 11, 12, ... , 29, 30] - 0.5
     rv = [round(k) for k in np.arange(9.75, 30.75, 0.5)]         # [10, 10, 11, 11, ... , 30, 30]
 
-    for i in range(0, 12, 4):           # plot 3 lines for Politics = 37, 33, 29
+    for i in range(0, redu_max + 1, 4):           # plot 3 lines for Politics = 37, 33, 29
         o = -10*i        # each decrease in Politics count costs 10 in numerator
         yv = [(opt_bal_numer + o) / (r + 3) for r in rv]
         np.set_printoptions(precision=1)
@@ -43,8 +45,8 @@ def inner_plot(ax, language, axfont=10, tickfont=10):
         lab = f"Polit = {37-i}"
         line1 = ax.plot(xv, yv,
                         label=lab,
-                        c=pl[i],
-                        lw=2 if i == 0 else 0.5)       # thicker line for i==0
+                        c=pl[i//4 % 10],                # % 10, because pl has only 10 entries
+                        lw=2 if i == 0 else 0.5)        # thicker line for i==0
         if i == 0:
             # print(np.array(yv[0::2]))
             vv = [10, 15, 20, 25, 30]
@@ -62,23 +64,27 @@ def inner_plot(ax, language, axfont=10, tickfont=10):
     ax.tick_params(axis='y', labelsize=tickfont)
 
 
-def plot_pareto_png(language="en"):
+def plot_pareto_png(language="en", redu_max=8):
     """
-    Plot a diagram of rounds vs. optimal reward (similar to Pareto front) and save it to PNG.
+    Plot a diagram of rounds vs. optimal balance and save it to PNG.
 
-    The save location is ``plots/png/<language>/aux_diag.png``.
+    The save location is ``plots/png/<language>/pareto_diag.png``.
 
-    Language support for both "en" and "de".
+    Details: In some ways, the diagram resembles a Pareto front, since the achievable optimal balance decreases
+    as the number of rounds increases.
 
-    :param  language: either ``"de"`` or ``"en"``, controls the language of the axis labels and the save dir
+    Optionally, if ``redu_max>0``, plot also thin lines with the balances of smaller-than-optimal values in Politics.
+
+    :param language: either ``"de"`` or ``"en"``, controls the language of the axis labels and the save dir
+    :param redu_max: reduce Politics ``P`` from ``P=39`` (thick line) to ``P=39-redu_max`` (thin lines) in steps of 4
     """
     fig, ax = plt.subplots(layout='constrained', figsize=(5, 5))
     # layout='constrained' is important to avoid that x- or y-axis labels are shifted due to the larger tickmark
     # labels out of the plot (!)
 
-    inner_plot(ax, language, axfont=14, tickfont=12)
+    inner_plot(ax, language, redu_max, axfont=14, tickfont=12)
 
-    plot_png = f"./plots/png/{language}/pareto_diag.png"
+    plot_png = f"../plots/png/{language}/pareto_diag.png"
     plt.savefig(plot_png)   # , bbox_inches="tight")
     plt.close()
     print(f"Plot saved to {plot_png}")
@@ -86,4 +92,4 @@ def plot_pareto_png(language="en"):
 
 if __name__ == "__main__":
     for lang in ["de", "en"]:
-        plot_pareto_png(lang)
+        plot_pareto_png(lang, 8)

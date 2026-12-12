@@ -110,7 +110,7 @@ def plot_aux_diag_png(language="en"):
 
     inner_plot(ax, language, boxfont=24, axfont=14, tickfont=12)
 
-    plot_png = f"./plots/png/{language}/aux_diag.png"
+    plot_png = f"../plots/png/{language}/aux_diag.png"
     plt.savefig(plot_png)   # , bbox_inches="tight")
     plt.close()
     print(f"Plot saved to {plot_png}")

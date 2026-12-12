@@ -5,7 +5,7 @@ The Game
 Introduction
 ------------
 
-The game Ökolopoly was invented by Frederic Vester in 1980. It combines network thinking, cybernetics
+The game Ökolopoly was invented by Frederic Vester in 1984. It combines network thinking, cybernetics
 and systemic ideas. The goal of the game is to train humans in network thinking, including nonlinear
 effects and positive / negative feedback loops.
 

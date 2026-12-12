@@ -4,7 +4,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 from tqdm import tqdm
 
-from plot_feature import read_monitor
+from plot_utils.plot_feature import read_monitor
 import agent_lists
 
 matplotlib.use("Agg")
@@ -63,20 +63,20 @@ def plot_all_piecharts(agents, window, perc):
         fig, ax = plt.subplots(1, 1)
         # pbar.set_description(f"Plotting {agent_str}")
         print(f"Plotting {agent_str}")
-        df = read_monitor(f"agents/{agent_str}/eval.monitor.csv")
+        df = read_monitor(f"../agents/{agent_str}/eval.monitor.csv")
         if df is None:
             print(f"{agent_str}: read_monitor returned None!!")
             continue  # with next agent
 
         plot_piechart(df, ax, agent_str, window, perc)
         plt.tight_layout()
-        plt.savefig(f"plots/pie/{agent_str}.png", bbox_inches="tight")
+        plt.savefig(f"../plots/pie/{agent_str}.png", bbox_inches="tight")
         plt.close()
 
 
 if __name__ == "__main__":
     window, perc = 1000, 0.05
-    agents = [f.name for f in os.scandir("agents") if f.is_dir()]
+    agents = [f.name for f in os.scandir("../agents") if f.is_dir()]
     # agents = agent_lists.PPO_WK
     # agents = ["obs_box_action_box_reward_perround_0.5_ppo_17",
     #           "obs_none_action_simple_reward_perround_1.0_ppo_17",

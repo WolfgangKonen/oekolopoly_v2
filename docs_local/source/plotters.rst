@@ -12,9 +12,9 @@ Aux Diagram
    :width: 350px
    :align: center
 
-.. autofunction:: plot_aux_diag.plot_aux_diag_png
+.. autofunction:: plot_utils.plot_aux_diag.plot_aux_diag_png
 
-Sector Diags
+Sector Diagrams
 ----------------
 
 .. image:: ../../plots/png/en/sect_diag_9.png
@@ -22,7 +22,7 @@ Sector Diags
    :width: 350px
    :align: center
 
-.. autoclass:: plot_sector_diag.SectorPlotter
+.. autoclass:: plot_utils.plot_sector_diag.SectorPlotter
    :members: __init__, plot_1_sector_diag_png, plot_4_sector_diag_pdf
 
 
@@ -34,11 +34,11 @@ Training Curves
    :width: 791px
    :align: center
 
-.. autofunction:: plot_feature.plot_feature_curves
+.. autofunction:: plot_utils.plot_feature.plot_feature_curves
 
 .. _agent-code-label:
 
-.. autofunction:: plot_feature.agent_code
+.. autofunction:: plot_utils.plot_feature.agent_code
 
 
 Pie Charts
@@ -49,6 +49,17 @@ Pie Charts
    :width: 442px
    :align: center
 
-.. autofunction:: plot_piecharts.plot_all_piecharts
+.. autofunction:: plot_utils.plot_piecharts.plot_all_piecharts
+
+
+Pareto Diagram
+----------------
+
+.. image:: ../../plots/png/en/pareto_diag.png
+   :height: 350px
+   :width: 350px
+   :align: center
+
+.. autofunction:: plot_utils.plot_pareto.plot_pareto_png
 
 

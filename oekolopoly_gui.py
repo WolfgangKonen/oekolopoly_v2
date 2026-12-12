@@ -718,7 +718,8 @@ class Game:
                 self.reset_current_action()
                 self.predict_used = False
                 self.available_actionpoints = self.env.unwrapped.V[self.env.unwrapped.POINTS]
-                self.special_action = self.env.unwrapped.V[self.env.unwrapped.EDUCATION] >= 20
+                # self.special_action = self.env.unwrapped.V[self.env.unwrapped.EDUCATION] >= 20
+                self.special_action = True      # WK bug fix 2026-12-10
                 if done:
                     self.done = True
 
@@ -820,7 +821,7 @@ class History:
         # now roun, acts[i], vs[i] and bs are strings containing all the round numbers played, all the i'th actions,
         # all the i'th V's and all balances in each round, resp.
         current_game_text = (
-                            f"{self.all_v[-1][8]} {dtl['RoundsSurvived']}, "
+                            f"{dtl['GameOverInRound']} {self.all_v[-1][8]}, "
                             f" {dtl['Balanc']} = {reward:5.1f} \n" + "Actions:\n"
                             "{:>20}".format(f"{dtl['RoundNo']}") + f":{roun}\n"
                             "{:>20}".format(f"{dtl['Redevelop']}") + f":{acts[0]}  {dtl['Redevelop']}\n"
@@ -1129,7 +1130,7 @@ class HelpScreen(pygame.sprite.Sprite):
         else:       # i.e. args.language == "en"
             self.special_case_picture = pygame.image.load('assets/sect_diag_9_en.jpg').convert_alpha()
         self.special_case_picture = pygame.transform.scale(self.special_case_picture,
-                                                           (400 * self.scale_x, 400 * self.scale_y))
+                                                           (575 * self.scale_x, 575 * self.scale_y))
 
         # preview labels
         self.up_preview_label = Label(Vector2(985, 90), Vector2(70, 45), camera, "+4", 30, color_green)
@@ -1240,7 +1241,7 @@ class HelpScreen(pygame.sprite.Sprite):
                           self.htl["hs4.0"])
             elif self.help_step == 5:
                 pygame.draw.rect(self.image, (0, 0, 0, 0), pygame.Rect(505 * x, 635 * y, 175 * x, 95 * y))
-                self.image.blit(self.special_case_picture, (790 * x, 200 * y))
+                self.image.blit(self.special_case_picture, (750 * x, 30 * y))
                 draw_text(Vector2(690 * x, 625 * y), self.image, small_font_size,
                           self.htl["hs5.0"])
             elif self.help_step == 6:

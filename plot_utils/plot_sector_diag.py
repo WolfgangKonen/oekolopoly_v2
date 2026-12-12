@@ -68,12 +68,12 @@ def inner_plot(i, pnum, ax, language, boxfont=18, axfont=10, tickfont=10):
                  c=pl[i],
                  lw=5)
     if pnum == 9:  # special case 'Edu vs. ReproRate': hatched area [-3,3] ... [-5,5] for Edu >= 20
-        sns.lineplot(x=xv[19:],  # colored, thick 'negative' main line for Edu >= 20
-                     y=[-y for y in yv[19:]],
+        sns.lineplot(x=xv[20:],  # colored, thick 'negative' main line for Edu >= 21
+                     y=[-y for y in yv[20:]],
                      ax=ax,
                      c=pl[i],
                      lw=5)
-        for k in range(19, len(xv)):  # vertical hatching for Edu >= 20
+        for k in range(20, len(xv)):  # vertical hatching for Edu >= 21
             sns.lineplot(x=[xv[k], xv[k]],
                          y=[-yv[k], yv[k]],
                          ax=ax,
@@ -148,7 +148,7 @@ class SectorPlotter:
         i = (pnum-1) % 4
         inner_plot(i, pnum, ax, self.lang, boxfont=24, axfont=14, tickfont=12)
 
-        plot_png = f"./plots/png/{self.lang}/sect_diag_{pnum}.png"
+        plot_png = f"../plots/png/{self.lang}/sect_diag_{pnum}.png"
         plt.savefig(plot_png)   # , bbox_inches="tight")
         plt.close()
         print(f"Plot saved to {plot_png}")
@@ -173,23 +173,57 @@ class SectorPlotter:
             inner_plot(i, pnum, ax, self.lang)
 
         # Plot cosmetics
-        plt.subplots_adjust(wspace=0.25,    # the amount of width reserved for blank space between subplots,
+        plt.subplots_adjust(wspace=0.4,    # the amount of width reserved for blank space between subplots,
                                             # expressed as a fraction of the average axis width
-                            hspace=0.2)     # the amount of height reserved for white space between subplots,
+                            hspace=0.3)     # the amount of height reserved for white space between subplots,
         #                                   # expressed as a fraction of the average axis height
 
-        plot_pdf = f"./plots/pdf/{self.lang}/sect_diag_{p_lst[0]}-{p_lst[-1]}.pdf"
+        plot_pdf = f"../plots/pdf/{self.lang}/sect_diag_{p_lst[0]}-{p_lst[-1]}.pdf"
         plt.savefig(plot_pdf)   # , bbox_inches="tight")
         plt.close()
         print(f"Plot saved to {plot_pdf}")
 
 
-if __name__ == "__main__":
-    lang = "de"
+    def plot_6_sector_diag_pdf(self, p_lst):
+        """
+        Plot a figure with 2x3 subplots for the up to 6 elements in ``p_lst`` and save it to PDF.
+
+        The save location is ``plots/pdf/<lang>/sector_diag_<p_lst[0]>-<p_lst[2]>-<p_lst[-1]>.pdf``.
+
+        :param  p_lst: a list with up to 6 numbers from ``range(1,21)``: make the diagrams for the boxes
+                associated with these numbers
+        """
+        assert len(p_lst) <= 6
+        assert min(p_lst) > 0
+        assert max(p_lst) <= 20
+        fig, axs = plt.subplots(2, 3, figsize=(10.5, 6))  # , sharex=True)
+
+        for i, pnum in enumerate(p_lst):
+            ax = axs[i // 3][i % 3]
+            inner_plot(i, pnum, ax, self.lang)
+
+        # Plot cosmetics
+        plt.subplots_adjust(wspace=0.4,  # the amount of width reserved for blank space between subplots,
+                            # expressed as a fraction of the average axis width
+                            hspace=0.3)  # the amount of height reserved for white space between subplots,
+        #                                   # expressed as a fraction of the average axis height
+
+        plot_pdf = f"../plots/pdf/{self.lang}/sect_diag_{p_lst[0]}-{p_lst[2]}-{p_lst[-1]}.pdf"
+        plt.savefig(plot_pdf)  # , bbox_inches="tight")
+        plt.close()
+        print(f"Plot saved to {plot_pdf}")
+
+
+def plot_all():
     for lang in ["de", "en"]:
         sp = SectorPlotter(lang)
         for j in range(1, 20 + 1):
             sp.plot_1_sector_diag_png(j)
         for offset in [1, 5, 9, 13, 17]:
             sp.plot_4_sector_diag_pdf([offset + k for k in range(4)])
-    # sp.plot_4_sector_diag_pdf([ 5,  6,  7,  8])
+
+if __name__ == "__main__":
+    # plot_all()
+    # SectorPlotter("en").plot_4_sector_diag_pdf([ 4, 11,  13,  18])
+    # SectorPlotter("en").plot_4_sector_diag_pdf([4, 9, 11, 18])
+    SectorPlotter("en").plot_6_sector_diag_pdf([4, 7, 9, 11, 13, 18])
