@@ -1,5 +1,5 @@
 # Question to CGPT 5.5
-I want to play the game “Ökolopoly” (a game by Frederic Vester,Vester, F.: Ökolopoly: das kybernetische Umweltspiel. Studiengruppe für Biologie und Umwelt (1989)) as well as possible. Can you help me come up with a good strategy to win the game?
+I want to play the game “Ökolopoly” (a game by Frederic Vester: Ökolopoly: das kybernetische Umweltspiel. Studiengruppe für Biologie und Umwelt (1989)) as well as possible. Can you help me come up with a good strategy to win the game?
 # Answer CGPT 5.5
 Yes. A good Ökolopoly/Ecopolicy strategy is usually not about maximizing one sector, but about keeping the whole system in a stable “green” range. The game is designed around feedback loops, delayed effects, and unintended consequences, so the winning style is cautious, balanced, and preventive.
 

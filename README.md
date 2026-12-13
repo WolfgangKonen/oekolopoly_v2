@@ -1,6 +1,6 @@
 This repository contains code for the paper ["Ökolopoly: Case Study on Large Action Spaces in Reinforcement Learning"](https://doi.org/10.1007/978-3-031-53966-4_9) presented in 2023 at the conference "Machine Learning, Optimization, and Data Science" (LOD 2023) written by R. Engelhardt, R. Raycheva, W. Konen and others.
 
-It is an update of the former GitHub repo oekolopoly_v1 (developed by R. Raycheva, R. Engelhardt and W. Konen) and it contains two new developments:
+It is an update of the former GitHub repo [oekolopoly_v1](https://github.com/WolfgangKonen/oekolopoly_v1) (developed by A. Albers, R. Engelhardt, R. Raycheva and W. Konen) and it contains two new developments:
 - the environment OekoEnv is migrated from gym to **gymnasium**
 - a new GUI 2.0 for human play (developed by A. Albers, W. Konen) is included, now with **support for two languages "de" and "en"**.
 
@@ -103,9 +103,14 @@ the environment is registered and available just like any other environment know
 # Authors 
 The **oekolopoly_v2** environment was developed by
 
-  - Ralitsa Raycheva, TH Köln
+  - Wolfgang Konen, TH Köln
+
+It is an extension of the former GitHub repository [oekolopoly_v1](https://github.com/WolfgangKonen/oekolopoly_v1)
+which was developed by
+
   - Alexander Albers, TH Köln
   - Raphael Engelhardt, TH Köln
+  - Ralitsa Raycheva, TH Köln
   - Wolfgang Konen, TH Köln
 
 

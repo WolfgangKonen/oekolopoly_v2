@@ -1,0 +1,169 @@
+------------------------------------------------------------------------------------------------------------------------------
+=======================================
+v2_heur_agt_cgpt_r1.py
+=======================================
+
+************** DEPTH = 2 **********************
+
+C:\Users\wolfgang\AppData\Local\VirtualEnvs\oeko_v3\.venv\Scripts\python.exe C:\Users\wolfgang\Documents\GitHub\oekolopoly_v2\cgpt\v2_heur_agt_cgpt_r1.py
+Initial: Sanitation=1, Production=12, Education=4, Quality=10, PopGrowth=20, Environment=13, Population=21, Politics=0, Round=0, Points=8
+
+Round 0 action natural: [2, 0, 0, 6, 0, 0] cost=8 search_score=6557.41
+After: Sanitation=3, Production=13, Education=3, Quality=12, PopGrowth=21, Environment=13, Population=25, Politics=1, Round=1, Points=9
+balance_always=17.500, balance=0.000, done=False, reason=None None
+
+Round 1 action natural: [0, -1, 4, 4, 0, 0] cost=9 search_score=5976.38
+After: Sanitation=3, Production=13, Education=7, Quality=13, PopGrowth=22, Environment=13, Population=29, Politics=2, Round=2, Points=10
+balance_always=16.000, balance=0.000, done=False, reason=None None
+
+Round 2 action natural: [0, 0, 2, 8, 0, 0] cost=10 search_score=4270.97
+After: Sanitation=3, Production=14, Education=9, Quality=14, PopGrowth=23, Environment=13, Population=33, Politics=3, Round=3, Points=12
+balance_always=15.000, balance=0.000, done=False, reason=None None
+
+Round 3 action natural: [0, 0, 0, 8, 0, 0] cost=8 search_score=-6084.04
+After: Sanitation=3, Production=15, Education=9, Quality=15, PopGrowth=24, Environment=14, Population=37, Politics=4, Round=4, Points=17
+balance_always=14.286, balance=0.000, done=False, reason=None None
+
+Round 4 action natural: [0, -2, 4, 8, 0, 0] cost=14 search_score=-14540.56
+After: Sanitation=3, Production=14, Education=13, Quality=16, PopGrowth=25, Environment=14, Population=43, Politics=6, Round=5, Points=18
+balance_always=15.000, balance=0.000, done=False, reason=None None
+
+Round 5 action natural: [0, -2, 6, 8, 2, 0] cost=18 search_score=-11293.00
+After: Sanitation=3, Production=13, Education=20, Quality=25, PopGrowth=29, Environment=14, Population=43, Politics=6, Round=6, Points=0
+balance_always=20.000, balance=0.000, done=True, reason=Reproduction Rate too high.  30  out of allowed range (1, ..., 29).
+
+GAME OVER
+Final: Sanitation=3, Production=13, Education=20, Quality=25, PopGrowth=29, Environment=14, Population=43, Politics=6, Round=6, Points=0
+Final reward: 0
+Final info: {'balance (always)': 20.0, 'balance_numerator (always)': 180, 'balance': 0, 'balance_numerator': 0, 'round': np.int64(6), 'done_reason': 'Reproduction Rate too high. ', 'done_reason_detail': '30  out of allowed range (1, ..., 29).', 'valid_move': True, 'invalid_move_info': ''}
+
+Process finished with exit code 0
+
+************** DEPTH = 3 **********************
+
+C:\Users\wolfgang\AppData\Local\VirtualEnvs\oeko_v3\.venv\Scripts\python.exe C:\Users\wolfgang\Documents\GitHub\oekolopoly_v2\cgpt\v2_heur_agt_cgpt_r1.py
+Initial: Sanitation=1, Production=12, Education=4, Quality=10, PopGrowth=20, Environment=13, Population=21, Politics=0, Round=0, Points=8
+
+Round 0 action natural: [2, 0, 0, 6, 0, 0] cost=8 search_score=7945.27
+After: Sanitation=3, Production=13, Education=3, Quality=12, PopGrowth=21, Environment=13, Population=25, Politics=1, Round=1, Points=9
+balance_always=17.500, balance=0.000, done=False, reason=None None
+
+Round 1 action natural: [0, 0, 4, 4, 0, 0] cost=8 search_score=7620.59
+After: Sanitation=3, Production=14, Education=7, Quality=13, PopGrowth=22, Environment=13, Population=29, Politics=2, Round=2, Points=12
+balance_always=16.000, balance=0.000, done=False, reason=None None
+
+Round 2 action natural: [0, -1, 1, 8, 0, 0] cost=10 search_score=-141.44
+After: Sanitation=3, Production=14, Education=8, Quality=14, PopGrowth=23, Environment=13, Population=33, Politics=3, Round=3, Points=14
+balance_always=15.000, balance=0.000, done=False, reason=None None
+
+Round 3 action natural: [0, 0, 6, 8, 0, 0] cost=14 search_score=-7180.04
+After: Sanitation=3, Production=15, Education=14, Quality=18, PopGrowth=25, Environment=14, Population=37, Politics=5, Round=4, Points=14
+balance_always=20.000, balance=0.000, done=False, reason=None None
+
+Round 4 action natural: [0, 0, 4, 8, 2, 0] cost=14 search_score=-5778.00
+After: Sanitation=3, Production=16, Education=19, Quality=26, PopGrowth=29, Environment=15, Population=37, Politics=5, Round=5, Points=0
+balance_always=21.250, balance=0.000, done=True, reason=Reproduction Rate too high.  30  out of allowed range (1, ..., 29).
+
+GAME OVER
+Final: Sanitation=3, Production=16, Education=19, Quality=26, PopGrowth=29, Environment=15, Population=37, Politics=5, Round=5, Points=0
+Final reward: 0
+Final info: {'balance (always)': 21.25, 'balance_numerator (always)': 170, 'balance': 0, 'balance_numerator': 0, 'round': np.int64(5), 'done_reason': 'Reproduction Rate too high. ', 'done_reason_detail': '30  out of allowed range (1, ..., 29).', 'valid_move': True, 'invalid_move_info': ''}
+
+Process finished with exit code 0
+
+------------------------------------------------------------------------------------------------------------------------------
+=======================================
+v2_heur_agt_cgpt_r2.py
+=======================================
+
+************** DEPTH = 2 **********************
+
+C:\Users\wolfgang\AppData\Local\VirtualEnvs\oeko_v3\.venv\Scripts\python.exe C:\Users\wolfgang\Documents\GitHub\oekolopoly_v2\cgpt\v2_heur_agt_cgpt_r2.py
+Initial: Sanitation=1, Production=12, Education=4, Quality=10, ReproRate=20, Environment=13, Population=21, Politics=0, Round=0, Points=8
+
+Round 0 action natural: [2, -1, 5, 0, 0, 0] cost=8 search_score=7477.36
+After: Sanitation=3, Production=12, Education=9, Quality=6, ReproRate=19, Environment=12, Population=23, Politics=-1, Round=1, Points=8
+balance_always=5.000, balance=0.000, done=False, reason=None None
+
+Round 1 action natural: [1, 0, 7, 0, 0, 0] cost=8 search_score=7776.21
+After: Sanitation=4, Production=13, Education=17, Quality=5, ReproRate=19, Environment=12, Population=25, Politics=-2, Round=2, Points=7
+balance_always=-4.000, balance=0.000, done=False, reason=None None
+
+Round 2 action natural: [0, 0, 5, 2, 0, 0] cost=7 search_score=7888.70
+After: Sanitation=4, Production=14, Education=24, Quality=7, ReproRate=20, Environment=12, Population=27, Politics=-3, Round=3, Points=9
+balance_always=0.000, balance=0.000, done=False, reason=None None
+
+Round 3 action natural: [0, -1, 0, 8, 0, -4] cost=9 search_score=13277.88
+After: Sanitation=4, Production=14, Education=25, Quality=15, ReproRate=17, Environment=12, Population=29, Politics=-2, Round=4, Points=11
+balance_always=5.714, balance=0.000, done=False, reason=None None
+
+Round 4 action natural: [0, 0, 0, 8, 0, -3] cost=8 search_score=18876.83
+After: Sanitation=4, Production=15, Education=26, Quality=23, ReproRate=14, Environment=13, Population=27, Politics=1, Round=5, Points=16
+balance_always=16.250, balance=0.000, done=False, reason=None None
+
+Round 5 action natural: [0, 1, 0, 4, 0, 1] cost=5 search_score=-54857.20
+After: Sanitation=4, Production=17, Education=27, Quality=27, ReproRate=15, Environment=15, Population=27, Politics=6, Round=6, Points=26
+balance_always=23.333, balance=0.000, done=False, reason=None None
+
+Round 6 action natural: [0, 0, 0, 0, 0, -1] cost=0 search_score=-67785.00
+After: Sanitation=4, Production=18, Education=28, Quality=29, ReproRate=15, Environment=17, Population=27, Politics=6, Round=7, Points=0
+balance_always=21.000, balance=0.000, done=True, reason=Quality of Life too high.  30  out of allowed range (1, ..., 29).
+Top debug candidates from final decision:
+  score=-67785.0, action=[0, 0, 0, 0, 0, -1], after PG=15, QL=29, ED=28, ENV=17, done_reason=Quality of Life too high.
+  score=-67785.0, action=[0, 0, 0, 0, 0, 0], after PG=15, QL=29, ED=28, ENV=17, done_reason=Quality of Life too high.
+  score=-67785.0, action=[0, 0, 0, 0, 0, 1], after PG=15, QL=29, ED=28, ENV=17, done_reason=Quality of Life too high.
+  score=-67785.0, action=[1, 0, 0, 0, 0, -1], after PG=15, QL=29, ED=28, ENV=17, done_reason=Quality of Life too high.
+  score=-67785.0, action=[1, 0, 0, 0, 0, 0], after PG=15, QL=29, ED=28, ENV=17, done_reason=Quality of Life too high.
+
+GAME OVER
+Final: Sanitation=4, Production=18, Education=28, Quality=29, ReproRate=15, Environment=17, Population=27, Politics=6, Round=7, Points=0
+Final reward: 0
+Final info: {'balance (always)': 21.0, 'balance_numerator (always)': 210, 'balance': 0, 'balance_numerator': 0, 'round': np.int64(7), 'done_reason': 'Quality of Life too high. ', 'done_reason_detail': '30  out of allowed range (1, ..., 29).', 'valid_move': True, 'invalid_move_info': ''}
+
+Process finished with exit code 0
+
+************** DEPTH = 3 **********************
+
+C:\Users\wolfgang\AppData\Local\VirtualEnvs\oeko_v3\.venv\Scripts\python.exe C:\Users\wolfgang\Documents\GitHub\oekolopoly_v2\cgpt\v2_heur_agt_cgpt_r2.py
+Initial: Sanitation=1, Production=12, Education=4, Quality=10, ReproRate=20, Environment=13, Population=21, Politics=0, Round=0, Points=8
+
+Round 0 action natural: [2, -1, 5, 0, 0, 0] cost=8 search_score=8184.11
+After: Sanitation=3, Production=12, Education=9, Quality=6, ReproRate=19, Environment=12, Population=23, Politics=-1, Round=1, Points=8
+balance_always=5.000, balance=0.000, done=False, reason=None None
+
+Round 1 action natural: [0, 0, 8, 0, 0, 0] cost=8 search_score=10599.41
+After: Sanitation=3, Production=13, Education=18, Quality=6, ReproRate=20, Environment=12, Population=25, Politics=-2, Round=2, Points=8
+balance_always=2.000, balance=0.000, done=False, reason=None None
+
+Round 2 action natural: [2, 0, 6, 0, 0, 0] cost=8 search_score=13850.65
+After: Sanitation=5, Production=14, Education=25, Quality=6, ReproRate=20, Environment=12, Population=27, Politics=-3, Round=3, Points=9
+balance_always=0.000, balance=0.000, done=False, reason=None None
+
+Round 3 action natural: [0, -1, 0, 8, 0, -4] cost=9 search_score=19092.31
+After: Sanitation=5, Production=14, Education=26, Quality=15, ReproRate=17, Environment=12, Population=29, Politics=-2, Round=4, Points=11
+balance_always=5.714, balance=0.000, done=False, reason=None None
+
+Round 4 action natural: [0, -3, 0, 8, 0, -3] cost=11 search_score=-48307.82
+After: Sanitation=5, Production=12, Education=27, Quality=23, ReproRate=14, Environment=12, Population=27, Politics=1, Round=5, Points=12
+balance_always=16.250, balance=0.000, done=False, reason=None None
+
+Round 5 action natural: [0, -3, 0, 2, 0, 1] cost=5 search_score=-58617.20
+After: Sanitation=5, Production=10, Education=28, Quality=27, ReproRate=15, Environment=12, Population=27, Politics=6, Round=6, Points=19
+balance_always=23.333, balance=0.000, done=False, reason=None None
+
+Round 6 action natural: [0, 0, 0, 0, 0, -1] cost=0 search_score=-70785.00
+After: Sanitation=5, Production=11, Education=29, Quality=29, ReproRate=15, Environment=12, Population=27, Politics=6, Round=7, Points=0
+balance_always=21.000, balance=0.000, done=True, reason=Quality of Life too high.  31  out of allowed range (1, ..., 29).
+Top debug candidates from final decision:
+  score=-70785.0, action=[0, 0, 0, 0, 0, -1], after PG=15, QL=29, ED=29, ENV=12, done_reason=Quality of Life too high.
+  score=-70785.0, action=[0, 0, 0, 0, 0, 0], after PG=15, QL=29, ED=29, ENV=12, done_reason=Quality of Life too high.
+  score=-70785.0, action=[0, 0, 0, 0, 0, 1], after PG=15, QL=29, ED=29, ENV=12, done_reason=Quality of Life too high.
+  score=-70785.0, action=[1, 0, 0, 0, 0, -1], after PG=15, QL=29, ED=29, ENV=12, done_reason=Quality of Life too high.
+  score=-70785.0, action=[1, 0, 0, 0, 0, 0], after PG=15, QL=29, ED=29, ENV=12, done_reason=Quality of Life too high.
+
+GAME OVER
+Final: Sanitation=5, Production=11, Education=29, Quality=29, ReproRate=15, Environment=12, Population=27, Politics=6, Round=7, Points=0
+Final reward: 0
+Final info: {'balance (always)': 21.0, 'balance_numerator (always)': 210, 'balance': 0, 'balance_numerator': 0, 'round': np.int64(7), 'done_reason': 'Quality of Life too high. ', 'done_reason_detail': '31  out of allowed range (1, ..., 29).', 'valid_move': True, 'invalid_move_info': ''}
+
+Process finished with exit code 0
