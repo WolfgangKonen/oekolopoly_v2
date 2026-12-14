@@ -102,7 +102,7 @@ class Trainer:
             - **timesteps**: number of training steps (def. 8e5)
             - **seed**: RNG seed
 
-        The environment :class:`.OekoEnv` is wrapped by the three specified wrappers. Two environments are created:
+        The environment :class:`.OekoEnv` is wrapped by the three specified :ref:`wrappers <wrapper-label>`. Two environments are created:
 
             - ``env`` with monitor log in ``train.monitor.csv``; the steps are taken as prescribed by the training algorithm (not always the best step due to the need for exploration);
             - ``eval_env`` with monitor log in ``eval.monitor.csv``; at the end of each training episode an evaluation episode is played, using ``model.predict`` of the so-far best model (no exploration).

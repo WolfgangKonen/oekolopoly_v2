@@ -1,18 +1,11 @@
-.. image:: ../../plots/png/en/sect_diag_9.png
-   :height: 210px
-   :width: 210px
-   :align: right
 
---------
-Overview
---------
+----------------------
+Overview oekolopoly_v2
+----------------------
 
 What is **oekolopoly_v2** and what is contained in this documentation?
 
 
-
-oekolopoly_v2
-----------------
 
 **oekolopoly_v2** is available from `<https://github.com/WolfgangKonen/oekolopoly_v2>`_.
 
@@ -27,6 +20,11 @@ The trained agents can be evaluated or used to play an episode on the console.
 
 .. _support-features-label:
 
+.. image:: ../../plots/png/en/sect_diag_9.png
+   :height: 210px
+   :width: 210px
+   :align: right
+
 The trained agents are also useful to support humans in the task of learning to master the game:
 
     - First, there is the so called **AI move** in ``oekolopoly_gui.py`` which provides hints for the human by letting the AI
@@ -36,13 +34,15 @@ The trained agents are also useful to support humans in the task of learning to 
       this move?
     - Third, if the what-if-move would lead to a 'Game Over' situation, then the **Preview mode console** warns
       and gives the reason, which sector would trigger the 'Game Over' condition.
+    - Fourth, all **sector diagrams** (right: diagram 9 as example, full list of diagrams in
+      :ref:`appendix <app-diagrams-label>`) are during gameplay always available for inspection.
 
 .. _oeko-gui-pic-label:
 
 These supportive features are part of ``oekolopoly_gui.py``, a GUI that allows to play the game
 Ökolopoly interactively as a human:
 
-.. image:: ../../assets/oekolopoly_sepia2_en.jpg
+.. image:: ../../assets/oekolopoly_sepia3_en.jpg
    :height: 360px
    :width: 640px
    :align: center
@@ -74,10 +74,16 @@ Authors and Credits
 
 The **oekolopoly_v2** environment was developed by
 
-- Ralitsa Raycheva, TH Köln
-- Alexander Albers, TH Köln
-- Raphael Engelhardt, TH Köln
-- Wolfgang Konen, TH Köln
+  - Wolfgang Konen, TH Köln
+
+It is an extension of the former GitHub repository `oekolopoly_v1 <https://github.com/WolfgangKonen/oekolopoly_v1>`_
+which was developed by
+
+  - Alexander Albers, TH Köln
+  - Raphael Engelhardt, TH Köln
+  - Ralitsa Raycheva, TH Köln
+  - Wolfgang Konen, TH Köln
+
 
 The **oekolopoly_v2** realization relies on these other Python packages and software tools:
 

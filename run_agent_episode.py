@@ -245,7 +245,7 @@ class AgentEpisodeRunner:
 
             - **render_mode** : "human": visualize (to the human observer) the episode in a simplified bar-chart GUI. If **render_mode** is not present, no GUI.
             - **language** : "en" or "de", language of the text in visualization GUI and console.
-            - as well as all command-line arguments for the class :class:`.Trainer` (with the exception of *timesteps*).
+            - as well as the arguments **observation**, **action**, **reward**, **shaping**, **algo**, **seed** (see class :class:`.Trainer`) for selecting a stored agent.
 
         Example usage (via console)::
 

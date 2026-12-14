@@ -379,3 +379,30 @@ Sectors:
 Done reason:
 Politics too high. 42  out of allowed range (-10, ..., 37).
 
+
+*** Game terminated at 13/12/2026-11:59:33 ***
+Game over in round 12,  Balance =  34.7 
+Actions:
+             Round #:   1   2   3   4   5   6   7   8   9  10  11  12
+           Redevelop:   0   0   3   3   1   0   8   7   3   3   3   0  Redevelop
+          Production:   0   0   0   0  -1   0  -4   7  -8  13 -14   0  Production
+           Education:   8   8   0   0   0   0   0   0   0   0   0   0  Education
+     Quality of Life:   0   0   5   7  10   6   2   2   1   4   2   1  Quality of Life
+   Reproduction Rate:   0   0   0   0   0   1   2   5   5   5   5   5  Reproduction Rate
+         SpecialCase:   0   0  -1   0  -5  -4  -3  -5  -5  -5  -5  -5  SpecialCase
+Sectors:
+             Round #:   1   2   3   4   5   6   7   8   9  10  11  12
+           Redevelop:   1   1   4   7   8   8  16  22  23  23  23  22  Redevelop
+          Production:  13  14  15  16  16  17  14  22  15  28  15  16  Production
+           Education:  12  21  23  25  26  27  28  29  29  29  29  29  Education
+     Quality of Life:   8   6  10  14  21  24  24  24  24  24  24  29  Quality of Life
+   Reproduction Rate:  22  22  22  23  19  16  15  15  15  15  15  15  Reproduction Rate
+     Environ. Damage:  14  15  16  17  17  17  15  15  12  20  15  12  Environ. Damage
+          Population:  25  29  33  37  40  43  43  43  43  43  43  43  Population
+            Politics:  -1  -2  -1   0   3   8  13  18  23  28  33  37  Politics
+             Round #:   1   2   3   4   5   6   7   8   9  10  11  12  Round #
+       Action points:   8  10  14  17  20  32  34  34  36  36  32   0  Action points
+             Balance:   0   0   0   0   0   0   0   0   0  31  32  35  Balance
+Done reason:
+Politics too high. 38  out of allowed range (-10, ..., 37).
+
